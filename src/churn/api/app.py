@@ -70,7 +70,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Zendesk Churn Prediction API",
     description="Software engineer offline task demo",
-    version="1.0.0",
+    version="1.2.3",
     lifespan=lifespan,
 )
 
@@ -101,4 +101,5 @@ def predict(data: FlexibleCustomerData):
 
 @app.get("/")
 def home():
+    """To be used in docker healthcheck or kubernetes healthcheck endpoitn"""
     return {"message": "Healthy"}
